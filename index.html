@@ -12,12 +12,12 @@
     --bg: #0e0c0a;
     --bg2: #151210;
     --bg3: #1c1814;
-    --terra: #c4622d;
-    --terra-light: #d4784a;
-    --ochre: #c9922a;
-    --cream: #e8ddd0;
+    --terra: #3B82F6;
+    --terra-light: #60A5FA;
+    --ochre: #38BDF8;
+    --cream: #ffffff;
     --muted: #7a6e64;
-    --border: rgba(196,98,45,0.18);
+    --border: rgba(59,130,246,0.18);
     --font-display: 'Cormorant Garamond', Georgia, serif;
     --font-body: 'Inter', sans-serif;
     --font-fun: 'Baloo 2', cursive;
@@ -39,7 +39,7 @@
     content: '';
     position: fixed;
     inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23c4622d' stroke-opacity='0.045' stroke-width='0.8'%3E%3Crect x='10' y='10' width='60' height='60'/%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Cline x1='10' y1='10' x2='40' y2='40'/%3E%3Cline x1='70' y1='10' x2='40' y2='40'/%3E%3Cline x1='10' y1='70' x2='40' y2='40'/%3E%3Cline x1='70' y1='70' x2='40' y2='40'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%233b82f6' stroke-opacity='0.045' stroke-width='0.8'%3E%3Crect x='10' y='10' width='60' height='60'/%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Cline x1='10' y1='10' x2='40' y2='40'/%3E%3Cline x1='70' y1='10' x2='40' y2='40'/%3E%3Cline x1='10' y1='70' x2='40' y2='40'/%3E%3Cline x1='70' y1='70' x2='40' y2='40'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
     background-size: 80px 80px;
     pointer-events: none;
     z-index: 0;
@@ -84,6 +84,89 @@
   }
 
   .nav-links a:hover { color: var(--terra-light); }
+
+  /* ── QUICK FIND DROPDOWN ── */
+  .nav-quickfind {
+    position: relative;
+  }
+
+  .nav-quickfind-toggle {
+    background: none;
+    border: none;
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.3s;
+  }
+
+  .nav-quickfind-toggle:hover,
+  .nav-quickfind.open .nav-quickfind-toggle {
+    color: var(--terra-light);
+  }
+
+  .nav-quickfind-toggle svg {
+    width: 10px;
+    height: 10px;
+    stroke: currentColor;
+    transition: transform 0.3s;
+  }
+
+  .nav-quickfind.open .nav-quickfind-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  .nav-quickfind-menu {
+    position: absolute;
+    top: calc(100% + 1.1rem);
+    right: 0;
+    width: 210px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 200;
+  }
+
+  .nav-quickfind.open .nav-quickfind-menu {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .nav-quickfind-item {
+    display: block;
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 0.85rem 1.1rem;
+    font-family: var(--font-body);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: var(--cream);
+    cursor: pointer;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s, color 0.2s, padding-left 0.2s;
+  }
+
+  .nav-quickfind-item:last-child {
+    border-bottom: none;
+  }
+
+  .nav-quickfind-item:hover {
+    background: rgba(59,130,246,0.1);
+    color: var(--terra-light);
+    padding-left: 1.4rem;
+  }
 
   /* ── HERO ── */
   #hero {
@@ -209,7 +292,7 @@
     font-weight: 600;
     font-size: 16px;
     line-height: 1.5;
-    color: var(--terra);
+    color: var(--cream);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
@@ -249,27 +332,33 @@
   /* ── WORK SECTION ── */
   #work { padding: 6rem 0; }
   #work > .section-label { padding: 0 4rem; }
+  #work > .category-grid { padding: 0 4rem; }
 
   /* Category grid */
   .category-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
   }
 
   .category-card {
     background: var(--bg);
+    border: 1px solid var(--border);
     cursor: pointer;
     overflow: hidden;
     aspect-ratio: 3/4;
     position: relative;
-    transition: background 0.3s;
+    transition: background 0.35s, border-color 0.35s,
+                transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .category-card:hover { background: var(--bg3); }
+  .category-card:hover {
+    background: var(--bg3);
+    border-color: var(--terra);
+    transform: translateY(-8px);
+    box-shadow: 0 24px 40px rgba(0,0,0,0.4);
+  }
 
   .category-card img {
     width: 100%;
@@ -464,7 +553,7 @@
     width: 74px;
     height: 74px;
     border-radius: 50%;
-    background: rgba(196,98,45,0.85);
+    background: rgba(59,130,246,0.85);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -482,6 +571,13 @@
     height: 26px;
     fill: var(--cream);
     margin-left: 4px;
+  }
+
+  .video-poster.vertical {
+    width: min(340px, 100%);
+    height: auto;
+    aspect-ratio: 9 / 16;
+    margin: 0 auto;
   }
 
   .reel-slide-info {
@@ -613,7 +709,7 @@
 
   .reel-nav-btn:hover {
     border-color: var(--terra);
-    background: rgba(196,98,45,0.08);
+    background: rgba(59,130,246,0.08);
   }
 
   .reel-nav-btn:disabled { opacity: 0.2; cursor: default; }
@@ -664,7 +760,7 @@
   .about-body {
     font-size: 14px;
     line-height: 1.85;
-    color: var(--muted);
+    color: var(--cream);
     padding-top: 0.5rem;
   }
 
@@ -691,7 +787,7 @@
   }
 
   .about-tag.linked:hover {
-    background: rgba(196,98,45,0.1);
+    background: rgba(59,130,246,0.1);
     border-color: var(--terra);
     color: var(--terra-light);
   }
@@ -783,8 +879,9 @@
     nav { padding: 1.2rem 1.5rem; }
     #hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
     #work > .section-label { padding: 0 1.5rem; }
+    #work > .category-grid { padding: 0 1.5rem; }
     .hero-name { font-size: clamp(3.5rem, 16vw, 6rem); }
-    .category-grid { grid-template-columns: repeat(2, 1fr); }
+    .category-grid { grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
     .reel-slide { flex-direction: column; padding: 2rem 1.5rem; gap: 2rem; }
     .reel-slide-media { max-width: 100%; }
     .reel-slide-info { flex: none; }
@@ -796,7 +893,7 @@
   }
 
   @media (max-width: 500px) {
-    .category-grid { grid-template-columns: 1fr 1fr; }
+    .category-grid { grid-template-columns: 1fr 1fr; gap: 0.85rem; }
     .nav-links { display: none; }
   }
 
@@ -814,6 +911,19 @@
     <li><a href="#work">Work</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li class="nav-quickfind" id="quickFind">
+      <button class="nav-quickfind-toggle" onclick="toggleQuickFind()">
+        Quick Find
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="nav-quickfind-menu">
+        <button class="nav-quickfind-item" onclick="quickFindGo('animations')">Animations</button>
+        <button class="nav-quickfind-item" onclick="quickFindGo('illustrations')">Illustrations</button>
+        <button class="nav-quickfind-item" onclick="quickFindGo('graphicdesign')">Graphic Design</button>
+        <button class="nav-quickfind-item" onclick="quickFindGo('personal')">Personal</button>
+        <button class="nav-quickfind-item" onclick="quickFindGo('commercials')">Commercials</button>
+      </div>
+    </li>
   </ul>
 </nav>
 
@@ -889,6 +999,17 @@
       <div class="category-info">
         <span class="category-name">Personal</span>
         <p class="category-count">5 works</p>
+      </div>
+      <div class="category-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </div>
+
+    <div class="category-card" onclick="openReel('commercials')">
+      <img src="images/comm-1-poster.jpg" alt="Commercials preview" onerror="this.style.display='none'">
+      <div class="category-info">
+        <span class="category-name">Commercials</span>
+        <p class="category-count">3 works</p>
       </div>
       <div class="category-arrow">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1306,6 +1427,96 @@
     </div>
   </div>
 
+  <!-- COMMERCIALS REEL -->
+  <div class="reel-view" id="reel-commercials">
+    <div class="reel-header">
+      <button class="reel-back" onclick="closeReel()">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        All work
+      </button>
+      <span class="reel-title">Commercials</span>
+      <span class="reel-counter" id="counter-commercials">1 / 3</span>
+    </div>
+    <div class="reel-track-wrapper">
+      <div class="reel-track" id="track-commercials">
+
+        <div class="reel-slide">
+          <div class="reel-slide-media">
+            <!-- COMMERCIAL 1 - put your custom poster image at images/comm-1-poster.jpg -->
+            <div class="video-poster vertical" data-video-id="1xLl3K51fBA" data-aspect="vertical" onclick="playVideoEmbed(this)">
+              <img src="images/comm-1-poster.jpg" alt="Magere Homes - click to play">
+              <div class="video-poster-play">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="reel-slide-info">
+            <div class="client-badge-wrap" onclick="this.classList.toggle('show')">
+              <span class="slide-client-badge">Magere Homes</span>
+              <div class="client-tooltip">Magere Homes is a concept brand built for individual apartment seekers, the kind of buyer who cares more about the space itself than the building it sits in. I handled the concept, script, and production from start to finish.</div>
+            </div>
+            <span class="slide-title">Magere Homes</span>
+            <p class="slide-desc">A concept ad for Magere Homes, a real estate firm focused on getting you into the right apartment. Interior led, showing off the spaces you'd actually live in.</p>
+          </div>
+        </div>
+
+        <div class="reel-slide">
+          <div class="reel-slide-media">
+            <!-- COMMERCIAL 2 - put your custom poster image at images/comm-2-poster.jpg -->
+            <div class="video-poster vertical" data-video-id="hl2Pf12GVGA" data-aspect="vertical" onclick="playVideoEmbed(this)">
+              <img src="images/comm-2-poster.jpg" alt="Shanghai Estates - click to play">
+              <div class="video-poster-play">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="reel-slide-info">
+            <div class="client-badge-wrap" onclick="this.classList.toggle('show')">
+              <span class="slide-client-badge">Shanghai Estates</span>
+              <div class="client-tooltip">Shanghai Estates is a concept brand built around bulk property sales, aimed at investors and developers rather than individual tenants. I handled the concept, script, and production end to end.</div>
+            </div>
+            <span class="slide-title">Shanghai Estates</span>
+            <p class="slide-desc">A concept ad for Shanghai Estates, a real estate firm focused on selling entire apartment blocks. Exterior led, showcasing the buildings themselves rather than individual units.</p>
+          </div>
+        </div>
+
+        <div class="reel-slide">
+          <div class="reel-slide-media">
+            <!-- COMMERCIAL 3 - put your custom poster image at images/comm-3-poster.jpg -->
+            <div class="video-poster vertical" data-video-id="uF-Rhk89Qm8" data-aspect="vertical" onclick="playVideoEmbed(this)">
+              <img src="images/comm-3-poster.jpg" alt="Juja Spa Ad - click to play">
+              <div class="video-poster-play">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="reel-slide-info">
+            <div class="client-badge-wrap" onclick="this.classList.toggle('show')">
+              <span class="slide-client-badge">Juja Nails and Spa</span>
+              <div class="client-tooltip">Juja Nails and Spa is a real nail and spa business based in Kenya. This project was part of exploring conversational-style advertising, using dialogue instead of visuals alone to sell the experience.</div>
+            </div>
+            <span class="slide-title">Juja Spa Ad</span>
+            <p class="slide-desc">The client hired me to create something different, not just another color-graded video, so I framed this ad as a conversation between a frustrated girl and her AI companion.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="reel-nav">
+      <button class="reel-nav-btn" onclick="prevSlide('commercials')" id="prev-commercials" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <button class="reel-nav-btn" onclick="nextSlide('commercials')" id="next-commercials">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <div class="reel-dots" id="dots-commercials">
+        <div class="reel-dot active" onclick="goToSlide('commercials',0)"></div>
+        <div class="reel-dot" onclick="goToSlide('commercials',1)"></div>
+        <div class="reel-dot" onclick="goToSlide('commercials',2)"></div>
+      </div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ABOUT -->
@@ -1330,6 +1541,7 @@
       <button class="about-tag linked" onclick="openReel('graphicdesign')">Graphic Design</button>
       <button class="about-tag linked" onclick="openReel('illustrations')">Visual Storytelling</button>
       <button class="about-tag linked" onclick="openReel('graphicdesign')">Branding</button>
+      <button class="about-tag linked" onclick="openReel('commercials')">Commercials</button>
     </div>
   </div>
 </section>
@@ -1439,6 +1651,40 @@
     window.open(`https://www.youtube.com/watch?v=${videoId}`, '_blank');
   }
 
+  function playVideoEmbed(posterEl) {
+    const videoId = posterEl.getAttribute('data-video-id');
+    const isVertical = posterEl.getAttribute('data-aspect') === 'vertical';
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+    iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.style.border = 'none';
+    iframe.style.display = 'block';
+    if (isVertical) {
+      iframe.style.width = 'min(340px, 100%)';
+      iframe.style.aspectRatio = '9 / 16';
+      iframe.style.height = 'auto';
+      iframe.style.margin = '0 auto';
+    } else {
+      iframe.style.width = '100%';
+      iframe.style.height = '60vh';
+    }
+    posterEl.replaceWith(iframe);
+  }
+
+  function playVideoEmbed(posterEl) {
+    const videoId = posterEl.getAttribute('data-video-id');
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+    iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.style.width = '100%';
+    iframe.style.height = '60vh';
+    iframe.style.border = 'none';
+    iframe.style.display = 'block';
+    posterEl.replaceWith(iframe);
+  }
+
   // ── REEL STATE ──
   const reelState = {};
 
@@ -1450,6 +1696,24 @@
     updateReel(id);
     window.scrollTo({ top: document.getElementById('work').offsetTop - 60, behavior: 'smooth' });
   }
+
+  // ── QUICK FIND DROPDOWN ──
+  const quickFindEl = document.getElementById('quickFind');
+
+  function toggleQuickFind() {
+    quickFindEl.classList.toggle('open');
+  }
+
+  function quickFindGo(id) {
+    quickFindEl.classList.remove('open');
+    openReel(id);
+  }
+
+  document.addEventListener('click', (e) => {
+    if (quickFindEl && !quickFindEl.contains(e.target)) {
+      quickFindEl.classList.remove('open');
+    }
+  });
 
   function closeReel() {
     document.querySelectorAll('.reel-view').forEach(r => r.classList.remove('active'));
