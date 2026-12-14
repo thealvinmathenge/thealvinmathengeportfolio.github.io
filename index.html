@@ -922,6 +922,7 @@
         <button class="nav-quickfind-item" onclick="quickFindGo('graphicdesign')">Graphic Design</button>
         <button class="nav-quickfind-item" onclick="quickFindGo('personal')">Personal</button>
         <button class="nav-quickfind-item" onclick="quickFindGo('commercials')">Commercials</button>
+        <button class="nav-quickfind-item" onclick="quickFindGo('filmproductions')">Film Productions</button>
       </div>
     </li>
   </ul>
@@ -966,6 +967,17 @@
       <div class="category-info">
         <span class="category-name">Animations</span>
         <p class="category-count">6 works</p>
+      </div>
+      <div class="category-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </div>
+
+    <div class="category-card" onclick="openReel('filmproductions')">
+      <img src="images/film-prods-1.jpg" alt="Film Productions preview" onerror="this.style.display='none'">
+      <div class="category-info">
+        <span class="category-name">Film Productions</span>
+        <p class="category-count">1 work</p>
       </div>
       <div class="category-arrow">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1423,6 +1435,47 @@
         <div class="reel-dot" onclick="goToSlide('personal',2)"></div>
         <div class="reel-dot" onclick="goToSlide('personal',3)"></div>
         <div class="reel-dot" onclick="goToSlide('personal',4)"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILM PRODUCTIONS REEL -->
+  <div class="reel-view" id="reel-filmproductions">
+    <div class="reel-header">
+      <button class="reel-back" onclick="closeReel()">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        All work
+      </button>
+      <span class="reel-title">Film Productions</span>
+      <span class="reel-counter" id="counter-filmproductions">1 / 1</span>
+    </div>
+    <div class="reel-track-wrapper">
+      <div class="reel-track" id="track-filmproductions">
+        <div class="reel-slide">
+          <div class="reel-slide-media">
+            <div class="video-poster" data-video-id="idksucJdLUc" onclick="playVideoEmbed(this)">
+              <img src="images/film-prods-1.jpg" alt="Interview and mini-documentary featuring Tassia Justine - click to play">
+              <div class="video-poster-play">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="reel-slide-info">
+            <span class="slide-title">Tassia Justine</span>
+            <p class="slide-desc">An interview and mini-documentary featuring Tassia Justine, a young South Sudanese woman.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reel-nav">
+      <button class="reel-nav-btn" onclick="prevSlide('filmproductions')" id="prev-filmproductions" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <button class="reel-nav-btn" onclick="nextSlide('filmproductions')" id="next-filmproductions" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5l7-7 7 7"/></svg>
+      </button>
+      <div class="reel-dots" id="dots-filmproductions">
+        <div class="reel-dot active" onclick="goToSlide('filmproductions',0)"></div>
       </div>
     </div>
   </div>
